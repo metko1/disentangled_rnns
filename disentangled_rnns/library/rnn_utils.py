@@ -1236,6 +1236,7 @@ def train_network(
 
   plt.ion()
   last_sigmas = jnp.exp(params['hk_two_output_disentangled_rnn']['choice_net_log_sigmas']) # in v 0.20, reparameterize_sigmas is just jnp.exp()
+  #last_sigmas = jnp.exp(params['hk_disentangled_rnn']['choice_net_log_sigmas']) # in v 0.20, reparameterize_sigmas is just jnp.exp()
 
   # Train the network!
   for step in range(n_steps):
@@ -1268,6 +1269,7 @@ def train_network(
 
       # Calculate the change in sigmas
       current_sigmas = jnp.exp(params['hk_two_output_disentangled_rnn']['choice_net_log_sigmas']) # in v 0.20, reparameterize_sigmas is just jnp.exp()
+      #current_sigmas = jnp.exp(params['hk_disentangled_rnn']['choice_net_log_sigmas']) # in v 0.20, reparameterize_sigmas is just jnp.exp()
       sigma_change = np.linalg.norm(current_sigmas-last_sigmas)
       last_sigmas = current_sigmas
 
@@ -1275,6 +1277,7 @@ def train_network(
           f'Step {step + 1} of {n_steps}. '
           f'Training Loss: {loss:.2e}. '
           f'Validation Loss: {l_validation:.2e}, '
+          #f"Choice sigmas: {jnp.exp(params['hk_disentangled_rnn']['choice_net_log_sigmas'])}, "
           f"Choice sigmas: {jnp.exp(params['hk_two_output_disentangled_rnn']['choice_net_log_sigmas'])}, "
           f"Total sigma change: {sigma_change}"
       )
